@@ -624,6 +624,73 @@ button{cursor:pointer;}
  .game-grid>.game-card{width:100%;}
 }
 </style>
+
+
+<style>
+/* Premium 3D button treatment — CSS-only, legacy Chromium friendly */
+button{
+ position:relative;isolation:isolate;overflow:hidden;
+ transform:translateZ(0);
+ transition:transform .22s ease,box-shadow .22s ease,filter .22s ease,border-color .22s ease;
+}
+button:before{
+ content:"";position:absolute;z-index:-1;top:-70%;left:-45%;width:38%;height:240%;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);
+ transform:rotate(25deg) translateX(-180%);
+ transition:transform .65s ease;pointer-events:none;
+}
+button:hover:before{transform:rotate(25deg) translateX(520%)}
+button:focus-visible{outline:3px solid #fff0b5;outline-offset:4px;box-shadow:0 0 0 6px #efc77e30}
+button:active{transform:translateY(2px) scale(.985);filter:brightness(1.08)}
+.primary{
+ border:1px solid #ffe7ad;color:#251708;
+ background:linear-gradient(135deg,#fff0bf 0%,#f1c96e 38%,#d99a39 100%);
+ box-shadow:0 7px 0 #8a5c22,0 12px 28px #e8b65b35,inset 0 1px 0 #fff9d9;
+ text-shadow:0 1px 0 #fff5cf;
+}
+.primary:hover{transform:translateY(-4px);box-shadow:0 10px 0 #8a5c22,0 20px 38px #e8b65b55,inset 0 1px 0 #fff9d9}
+.primary:active{transform:translateY(4px) scale(.985);box-shadow:0 2px 0 #8a5c22,0 5px 15px #e8b65b35}
+.secondary,.small-btn,.back-btn{
+ border:1px solid #6ec9ff55;color:#eaf7ff;
+ background:linear-gradient(145deg,#243e60,#13243c 65%,#0d1a2e);
+ box-shadow:0 5px 0 #091321,0 10px 25px #0004,inset 0 1px 0 #ffffff19;
+}
+.secondary:hover,.small-btn:hover,.back-btn:hover{
+ border-color:#8ce5ff;transform:translateY(-3px);
+ box-shadow:0 8px 0 #091321,0 16px 30px #328bd633,inset 0 1px 0 #ffffff25;
+}
+.secondary:active,.small-btn:active,.back-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #091321}
+.game-card{
+ border:1px solid #6daeff40;
+ background:linear-gradient(145deg,#243f63 0%,#162b47 48%,#101b30 100%);
+ box-shadow:0 8px 0 #080f1b,0 16px 32px #0005,inset 0 1px 0 #ffffff18;
+}
+.game-card:hover{transform:translateY(-8px) rotateX(2deg);border-color:#f4d18a;box-shadow:0 12px 0 #080f1b,0 24px 42px #0007,0 0 25px #67b6ff22,inset 0 1px 0 #ffffff28}
+.game-card:active{transform:translateY(3px);box-shadow:0 3px 0 #080f1b}
+.answer{
+ border:1px solid #83bfff40;
+ background:linear-gradient(145deg,#243e60,#172a45 60%,#112039);
+ box-shadow:0 5px 0 #091321,0 9px 18px #0003,inset 0 1px 0 #ffffff18;
+}
+.answer:hover:not(:disabled){border-color:#ffe09a;background:linear-gradient(145deg,#3b4b61,#24334a);transform:translateY(-3px);box-shadow:0 8px 0 #091321,0 14px 25px #0005,0 0 18px #efc77e20}
+.answer:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #091321}
+.answer.correct{box-shadow:0 5px 0 #14543f,0 0 25px #4be0a044,inset 0 1px 0 #ffffff25}
+.answer.wrong{box-shadow:0 5px 0 #5c2430,0 0 25px #ff727e33}
+.judge{box-shadow:0 6px 0 #081321,0 12px 25px #0004,inset 0 1px 0 #ffffff28}
+.judge:hover{transform:translateY(-4px);box-shadow:0 10px 0 #081321,0 18px 30px #0005,inset 0 1px 0 #ffffff35}
+.judge:active{transform:translateY(3px);box-shadow:0 2px 0 #081321}
+.judge.correct{background:linear-gradient(135deg,#31d7a0,#087653)}
+.judge.incorrect{background:linear-gradient(135deg,#ff8993,#a92d4a)}
+.chest{border:1px solid #e7bd6a55;box-shadow:0 9px 0 #100c10,0 18px 28px #0007,inset 0 2px 5px #ffffff25}
+.chest:hover:not(:disabled){transform:translateY(-7px) rotateX(5deg) scale(1.025);border-color:#ffe7a4;box-shadow:0 14px 0 #100c10,0 25px 40px #0008,0 0 25px #efc77e33,inset 0 2px 8px #ffffff35}
+.chest:active:not(:disabled){transform:translateY(3px) scale(.99);box-shadow:0 3px 0 #100c10}
+.chest:disabled{filter:saturate(.65)}
+@keyframes buttonEntrance{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.primary,.secondary,.small-btn,.back-btn{animation:buttonEntrance .45s ease both}
+@media(max-width:600px){.primary{padding:15px 20px}.game-card{min-height:165px}}
+@media(prefers-reduced-motion:reduce){button,.primary,.secondary,.small-btn,.back-btn{animation:none!important;transition:none!important}}
+</style>
+
 </head>
 
 <body>
