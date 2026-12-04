@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1b">
+<title>OTA — Interaktiv adabiy bellashuv</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root{
+ --bg:#080d1b;--panel:#111d32;--panel2:#192943;
+ --gold:#efc77e;--blue:#67b6ff;--cyan:#70e5ed;
+ --text:#f5f7fc;--muted:#a3b2c8;
+ --green:#4be0a0;--red:#ff727e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;min-height:100vh;overflow-x:hidden;
+ background:var(--bg);color:var(--text);
+ font-family:Manrope,sans-serif;
+}
+button,input,select{font:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{
+ outline:3px solid var(--gold);outline-offset:4px
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-5;
+ background:
+ radial-gradient(ellipse at 15% 20%,#174b8050,transparent 40%),
+ radial-gradient(ellipse at 85% 80%,#9a662e2c,transparent 40%),
+ linear-gradient(135deg,#080d1b,#101a2d 55%,#080d1b);
+}
+body:after{
+ content:"";position:fixed;inset:0;z-index:-4;pointer-events:none;
+ opacity:.18;background-image:radial-gradient(#fff 1px,transparent 1px);
+ background-size:38px 38px;
+}
+#particles{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.particle{
+ position:absolute;width:3px;height:3px;border-radius:50%;
+ background:#f4d9a0;box-shadow:0 0 12px #f4d9a0;
+ animation:particleFloat linear infinite;
+}
+@keyframes particleFloat{
+ from{transform:translateY(105vh) translateX(0);opacity:0}
+ 15%{opacity:.8}85%{opacity:.6}
+ to{transform:translateY(-10vh) translateX(70px);opacity:0}
+}
+.screen{display:none;min-height:100vh;padding:25px}
+.screen.active{display:flex;flex-direction:column;animation:screenIn .45s ease}
+@keyframes screenIn{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:none}
+}
+.topbar{
+ width:100%;max-width:1350px;margin:0 auto 24px;
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.brand{color:var(--gold);font-weight:900;letter-spacing:5px;font-size:16px}
+.top-actions{display:flex;gap:8px;align-items:center}
+.small-btn,.back-btn{
+ border:1px solid #ffffff24;background:#ffffff0b;color:#e6edf8;
+ padding:12px 17px;border-radius:12px;transition:.2s;
+}
+.small-btn:hover,.back-btn:hover{background:#ffffff1b;transform:translateY(-2px)}
+.center{width:100%;max-width:1200px;margin:auto}
+.hero{text-align:center;padding:10px 0 25px}
+.eyebrow{
+ color:var(--gold);font-size:12px;letter-spacing:4px;
+ text-transform:uppercase;font-weight:900;
+}
+.hero h1{
+ font-family:"Playfair Display",serif;
+ font-size:clamp(75px,14vw,160px);letter-spacing:12px;
+ line-height:1;margin:5px 0 10px;color:#f6dca9;
+ text-shadow:0 0 35px #e9bd7055,0 12px 35px #000;
+}
+.hero-sub{font-size:clamp(13px,2vw,19px);color:#b8c7db;letter-spacing:2px}
+.book-stage{height:250px;display:grid;place-items:center;perspective:1100px;position:relative}
+.book-stage:before{
+ content:"";position:absolute;width:250px;height:90px;
+ background:#e8b96922;filter:blur(40px);border-radius:50%;
+}
+.book{
+ position:relative;width:185px;height:135px;
+ transform-style:preserve-3d;transform:rotateX(17deg) rotateY(-22deg);
+ animation:bookFloat 5s ease-in-out infinite;
+}
+.book-pages{
+ position:absolute;left:10px;right:-12px;top:8px;bottom:-10px;
+ border-radius:4px 12px 12px 4px;
+ background:repeating-linear-gradient(0deg,#fff3d2,#fff3d2 3px,#cdbd9b 4px);
+ transform:translateZ(-12px);
+}
+.book-cover{
+ position:absolute;inset:0;display:grid;place-items:center;
+ border:3px solid #f1d18f;border-radius:5px 13px 13px 5px;
+ background:linear-gradient(135deg,#d4a55e,#654024);
+ box-shadow:15px 20px 40px #0009;color:#fff0ce;
+ font-family:"Playfair Display",serif;font-size:35px;
+}
+.book-cover:after{
+ content:"";position:absolute;left:13px;top:0;bottom:0;width:3px;
+ background:#f8dfaa99;
+}
+@keyframes bookFloat{
+ 50%{transform:translateY(-14px) rotateX(17deg) rotateY(-22deg)}
+}
+.primary{
+ border:0;color:#21190d;font-weight:900;padding:17px 29px;border-radius:14px;
+ background:linear-gradient(110deg,#f5dfaa,#d6a34e);
+ box-shadow:0 8px 35px #e5b15a30;transition:.2s;
+}
+.primary:hover{transform:translateY(-3px);box-shadow:0 15px 40px #e5b15a55}
+.primary:active{transform:scale(.97)}
+.hero .primary{font-size:16px;min-width:245px}
+.float-scene{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.shape{position:absolute;transform-style:preserve-3d}
+.cube{width:55px;height:55px;left:12%;top:30%;animation:cubeSpin 12s linear infinite}
+.cube i{
+ position:absolute;inset:0;border:1px solid #75baff99;
+ background:#3984d51a;box-shadow:inset 0 0 20px #55aaff22;
+}
+.cube i:nth-child(1){transform:translateZ(27px)}
+.cube i:nth-child(2){transform:rotateY(180deg) translateZ(27px)}
+.cube i:nth-child(3){transform:rotateY(90deg) translateZ(27px)}
+.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(27px)}
+.cube i:nth-child(5){transform:rotateX(90deg) translateZ(27px)}
+.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(27px)}
+@keyframes cubeSpin{to{transform:rotateX(360deg) rotateY(360deg)}}
+.crystal{
+ right:13%;top:25%;width:48px;height:65px;
+ background:linear-gradient(135deg,#75e8f077,#3974c544);
+ clip-path:polygon(50% 0,100% 38%,75% 100%,25% 100%,0 38%);
+ filter:drop-shadow(0 0 15px #70dffb);animation:crystalFloat 4s ease-in-out infinite;
+}
+@keyframes crystalFloat{50%{transform:translateY(-20px) rotate(15deg)}}
+.orb{
+ width:75px;height:75px;left:20%;bottom:15%;border-radius:50%;
+ background:radial-gradient(circle at 30% 25%,#fff8,#6cbaff77 25%,#24548c 75%);
+ box-shadow:0 0 35px #5c9dff55,inset -10px -10px 20px #07152b;
+ animation:orbFloat 6s ease-in-out infinite;
+}
+@keyframes orbFloat{50%{transform:translateY(-18px) translateX(12px)}}
+.section-title{text-align:center;margin:25px 0 32px}
+.section-title h2{font-family:"Playfair Display",serif;font-size:clamp(30px,5vw,48px);margin:10px 0}
+.section-title p{color:var(--muted)}
+.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:900px;margin:0 auto 25px}
+.team-card{
+ padding:28px;border-radius:22px;background:linear-gradient(145deg,#1a2b45,#101a2c);
+ border:1px solid #ffffff20;position:relative;overflow:hidden;box-shadow:0 15px 45px #0003;
+}
+.team-card:before{
+ content:"";position:absolute;width:190px;height:190px;border-radius:50%;
+ right:-80px;top:-95px;background:#59aaff19;
+}
+.team-card.gold:before{background:#efc77e20}
+.team-tag{font-size:11px;letter-spacing:3px;color:var(--blue);font-weight:900}
+.gold .team-tag{color:var(--gold)}
+.team-card input{
+ width:100%;margin:15px 0;padding:15px;border:1px solid #ffffff25;
+ border-radius:12px;background:#08111f;color:white;font-size:18px;font-weight:800;
+}
+.score{font-size:48px;font-weight:900}
+.score-label{font-size:11px;color:var(--muted);letter-spacing:2px}
+.center-actions{text-align:center}
+.hint{color:var(--muted);font-size:12px;margin-top:15px}
+.game-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.game-card{
+ text-align:left;position:relative;overflow:hidden;min-height:185px;padding:23px;
+ border:1px solid #ffffff20;border-radius:20px;color:white;
+ background:linear-gradient(145deg,#1a2b45,#10192b);transition:.25s;
+}
+.game-card:before{
+ content:"";position:absolute;width:110px;height:110px;border:1px solid #e9bd7025;
+ border-radius:25px;transform:rotate(35deg);right:-60px;bottom:-55px;
+}
+.game-card:hover{
+ transform:translateY(-7px) scale(1.015);border-color:#efc77e88;
+ box-shadow:0 15px 40px #0005;
+}
+.game-number{font-size:11px;color:var(--gold);letter-spacing:2px;font-weight:900}
+.game-card h3{font-size:20px;margin:17px 0 8px}
+.game-card p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
+.game-card .arrow{position:absolute;right:20px;bottom:17px;color:var(--gold);font-size:25px}
+.game-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.turn-pill{
+ background:#ffffff0d;border:1px solid #ffffff25;border-radius:30px;
+ padding:11px 17px;color:var(--gold);font-size:12px;font-weight:900;
+}
+.progress{height:7px;background:#ffffff15;border-radius:20px;overflow:hidden;margin:20px 0}
+.progress span{
+ display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--blue),var(--gold));
+ box-shadow:0 0 15px #6dbbff;transition:.35s;
+}
+.play-area{max-width:1050px;margin:auto;width:100%}
+.question-box{
+ position:relative;overflow:hidden;padding:clamp(22px,5vw,44px);
+ border-radius:25px;border:1px solid #ffffff20;
+ background:linear-gradient(145deg,#1b2d49,#101a2c);
+ box-shadow:0 20px 60px #0004;text-align:center;
+}
+.question-box:before{
+ content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff0b;
+ border-radius:50%;top:-140px;right:-70px;
+}
+.question-count{color:var(--gold);font-size:12px;letter-spacing:3px;font-weight:900}
+.question-box h2{
+ font-family:"Playfair Display",serif;font-size:clamp(22px,4vw,36px);
+ line-height:1.45;margin:22px 0 30px;
+}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:13px;max-width:850px;margin:auto}
+.answer{
+ text-align:left;padding:18px 19px;border:1px solid #ffffff22;border-radius:14px;
+ background:#ffffff09;color:white;font-weight:700;min-height:65px;transition:.2s;
+}
+.answer:hover:not(:disabled){border-color:var(--gold);background:#e9bd7014;transform:translateY(-2px)}
+.answer.correct{background:#1b76546b;border-color:var(--green)}
+.answer.wrong{background:#87374470;border-color:var(--red)}
+.answer:disabled{cursor:default}
+.feedback{min-height:35px;margin:20px 0 0;font-weight:900}
+.feedback.good{color:var(--green)}
+.feedback.bad{color:var(--red)}
+.next-row{text-align:center;margin-top:20px}
+.next-btn{display:none}
+.next-btn.show{display:inline-block}
+.chest-grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:20px;
+ max-width:900px;
+ margin:30px auto;
+ perspective:1000px;
+}
+.chest{
+ position:relative;
+ min-height:170px;
+ border:0;
+ border-radius:16px;
+ background:linear-gradient(145deg,#382719,#17131a);
+ color:#ffe2a7;
+ box-shadow:0 15px 25px #0008,inset 0 2px 5px #ffffff20;
+ transition:.3s;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:12px;
+ overflow:hidden;
+}
+.chest:before{
+ content:"";
+ position:absolute;
+ inset:7px;
+ border:1px solid #d8ae6580;
+ border-radius:12px;
+ pointer-events:none;
+}
+.chest:hover:not(:disabled){
+ transform:translateY(-7px) rotateX(8deg);
+ filter:brightness(1.2);
+}
+.chest:disabled{
+ opacity:.48;
+ cursor:not-allowed;
+}
+.chest-object{
+ position:relative;
+ display:block;
+ width:82px;
+ height:65px;
+ transform-style:preserve-3d;
+ filter:drop-shadow(0 9px 7px #0009);
+}
+.chest-base{
+ position:absolute;
+ left:5px;
+ bottom:0;
+ width:72px;
+ height:38px;
+ border:3px solid #8d5b2d;
+ border-radius:5px 5px 12px 12px;
+ background:linear-gradient(90deg,#633b20,#bd8140 25%,#75451f 55%,#d19a50 80%,#58351e);
+ box-shadow:inset 0 5px 8px #f5cf8055,inset 0 -7px 10px #25150e99;
+}
+.chest-base:before,.chest-base:after{
+ content:"";
+ position:absolute;
+ top:0;
+ bottom:0;
+ width:5px;
+ background:linear-gradient(90deg,#d5a85b,#67401f);
+ border-left:1px solid #f2d18b;
+ border-right:1px solid #3a2415;
+}
+.chest-base:before{left:13px}
+.chest-base:after{right:13px}
+.chest-lid{
+ position:absolute;
+ left:5px;
+ top:3px;
+ z-index:2;
+ width:72px;
+ height:30px;
+ border:3px solid #9b6b36;
+ border-radius:35px 35px 5px 5px;
+ background:linear-gradient(100deg,#75451f,#d09a50 28%,#875329 58%,#e0ad60);
+ box-shadow:inset 0 5px 8px #ffe2a455,inset 0 -5px 8px #25150e88;
+ transform-origin:bottom center;
+ transition:transform .65s cubic-bezier(.2,.8,.2,1);
+}
+.chest-lock{
+ position:absolute;
+ z-index:3;
+ left:36px;
+ top:31px;
+ width:13px;
+ height:19px;
+ border:2px solid #ffe3a1;
+ border-radius:4px;
+ background:linear-gradient(90deg,#8d672d,#f7d77e,#8d672d);
+ box-shadow:0 0 8px #f4d38b88;
+}
+.chest-label{
+ color:#ffe2a7;
+ font-size:11px;
+ letter-spacing:2px;
+ font-weight:900;
+}
+.chest.opened .chest-lid{transform:rotateX(-115deg)}
+.chest.opened .chest-lock{opacity:0}
+.chest.opened .chest-object{animation:chestOpenGlow .8s ease}
+@keyframes chestOpenGlow{50%{filter:drop-shadow(0 0 20px #ffda7a)}}
+
+
+
+.chest-question{
+ padding:22px;border:1px solid #efc77e55;border-radius:17px;
+ background:#efc77e0b;margin:20px auto;max-width:800px;
+}
+.chest-question h3{font-family:"Playfair Display",serif;font-size:25px;line-height:1.5}
+.teacher-panel{
+ margin:20px auto 0;max-width:800px;padding:22px;border-radius:18px;
+ border:1px solid #ffffff25;background:#ffffff08;
+}
+.teacher-panel h3{font-size:14px;letter-spacing:2px;color:var(--gold)}
+.judge-buttons{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px}
+.judge{
+ border:0;border-radius:13px;padding:18px;color:white;font-weight:900;
+ font-size:17px;transition:.2s;min-height:65px;
+}
+.judge:hover{transform:translateY(-3px);filter:brightness(1.12)}
+.judge.correct{background:linear-gradient(120deg,#138b66,#2bc58c)}
+.judge.incorrect{background:linear-gradient(120deg,#a6324d,#e05c67)}
+.judge:disabled{opacity:.4;cursor:default;transform:none}
+.action-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.secondary{border:1px solid #ffffff25;background:#ffffff0b;color:white;padding:14px 20px;border-radius:12px}
+.secondary:hover{background:#ffffff1b}
+.result-winner{text-align:center;padding:30px 10px}
+.result-winner h1{
+ font-family:"Playfair Display",serif;font-size:clamp(38px,8vw,78px);
+ color:var(--gold);text-shadow:0 0 35px #e9bd7044;
+}
+.result-scores{display:grid;grid-template-columns:1fr 1fr;gap:15px;max-width:750px;margin:25px auto}
+.result-score{
+ padding:25px;border-radius:19px;background:linear-gradient(145deg,#1a2a43,#111b2d);
+ border:1px solid #ffffff20;
+}
+.result-score strong{display:block;font-size:43px;margin-top:10px}
+footer{text-align:center;color:#66758d;font-size:11px;padding:25px 10px;margin-top:auto}
+.toast{
+ position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;
+ pointer-events:none;z-index:100;background:#172943;border:1px solid #ffffff30;
+ border-radius:13px;padding:14px 22px;transition:.25s;box-shadow:0 10px 35px #0008;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* VAQT SOZLAMALARI */
+.timer-settings{
+ max-width:900px;margin:0 auto 25px;padding:22px;border-radius:20px;
+ background:linear-gradient(145deg,#172943,#101a2c);
+ border:1px solid #67b6ff55;text-align:center;
+}
+.timer-settings h3{color:var(--gold);margin:0 0 10px;letter-spacing:1px}
+.timer-settings p{color:var(--muted);font-size:13px}
+.timer-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.timer-fields label{display:block;text-align:left;color:#dce7f7;font-size:13px;font-weight:800}
+.timer-fields input{
+ width:100%;margin-top:8px;padding:14px;border-radius:12px;
+ border:1px solid #ffffff25;background:#08111f;color:white;
+}
+.timer-fields input:focus{border-color:var(--blue)}
+.timer-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.timer-display{display:none;justify-content:center;align-items:center;margin:5px auto 20px}
+.timer-display.active{display:flex}
+.timer-circle{
+ width:90px;height:90px;border-radius:50%;border:5px solid var(--blue);
+ display:flex;align-items:center;justify-content:center;flex-direction:column;
+ background:#0b1728;box-shadow:0 0 25px #67b6ff33;transition:.3s;
+}
+.timer-circle.warning{
+ border-color:var(--red);box-shadow:0 0 25px #ff727e66;
+ animation:timerPulse .8s infinite alternate;
+}
+@keyframes timerPulse{to{transform:scale(1.06)}}
+.timer-number{font-size:27px;font-weight:900;line-height:1}
+.timer-caption{font-size:9px;color:var(--muted);letter-spacing:1px;margin-top:5px}
+.timer-info{color:var(--muted);font-size:12px;margin:8px 0 15px}
+
+/* JONLI SCOREBOARD */
+.live-scoreboard{
+ display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;
+ width:100%;max-width:850px;margin:0 auto 22px;padding:13px;
+ border:1px solid #efc77e66;border-radius:18px;
+ background:linear-gradient(110deg,#172943ee,#101a2cee);
+ box-shadow:0 8px 30px #0005;
+}
+.live-team{text-align:center;min-width:0}
+.live-team-name{
+ display:block;color:#dce7f7;font-size:clamp(10px,1.6vw,14px);
+ font-weight:900;letter-spacing:1px;overflow-wrap:anywhere;
+}
+.live-team-score{
+ display:block;color:var(--gold);font-size:clamp(27px,4vw,39px);
+ font-weight:900;line-height:1.2;transition:transform .2s;
+}
+.live-team-score.bump{animation:scoreBump .45s ease}
+@keyframes scoreBump{
+ 0%{transform:scale(1)}
+ 45%{transform:scale(1.45);color:white;text-shadow:0 0 20px var(--gold)}
+ 100%{transform:scale(1)}
+}
+.score-vs{font-size:12px;color:var(--muted);font-weight:900;letter-spacing:2px}
+.live-team.active-team{
+ background:#efc77e12;border-radius:12px;padding:7px;
+ outline:1px solid #efc77e55;
+}
+.live-turn{
+ grid-column:1/-1;text-align:center;color:var(--gold);
+ font-size:10px;font-weight:900;letter-spacing:2px;
+}
+
+/* G‘OLIB ANIMATSIYASI */
+#winnerCelebration{
+ position:fixed;inset:0;z-index:200;display:none;
+ align-items:center;justify-content:center;padding:20px;
+ background:#050914ed;overflow:hidden;
+}
+#winnerCelebration.show{display:flex;animation:celebrationFade .5s ease}
+@keyframes celebrationFade{from{opacity:0}to{opacity:1}}
+.winner-card{
+ width:min(650px,100%);text-align:center;padding:35px 20px;
+ border:1px solid #efc77e88;border-radius:28px;
+ background:linear-gradient(145deg,#1b2d49,#101a2c);
+ box-shadow:0 0 80px #efc77e30;
+ animation:winnerPop .8s cubic-bezier(.2,1.5,.5,1);
+ position:relative;z-index:2;
+}
+@keyframes winnerPop{
+ from{transform:scale(.3) rotate(-8deg);opacity:0}
+ to{transform:scale(1) rotate(0);opacity:1}
+}
+.winner-trophy{
+ position:relative;
+ width:130px;
+ height:145px;
+ margin:0 auto 15px;
+ animation:trophyFloat 1.5s ease-in-out infinite alternate;
+ filter:drop-shadow(0 12px 15px #0008);
+ transform-style:preserve-3d;
+}
+.trophy-cup{
+ position:absolute;
+ z-index:2;
+ left:34px;
+ top:8px;
+ width:62px;
+ height:65px;
+ border:3px solid #ffe6a1;
+ border-radius:8px 8px 25px 25px;
+ background:linear-gradient(100deg,#8c5b13 0%,#f9d979 20%,#fff0a9 38%,#c18a25 58%,#ffe69a 78%,#956016 100%);
+ box-shadow:inset 5px 0 8px #fff7,inset -7px 0 10px #6b400d88,0 5px 12px #0006;
+ clip-path:polygon(0 0,100% 0,88% 70%,70% 100%,30% 100%,12% 70%);
+}
+.trophy-handle{
+ position:absolute;
+ z-index:1;
+ top:17px;
+ width:38px;
+ height:43px;
+ border:8px solid #d9a83e;
+ border-radius:50%;
+ background:transparent;
+ box-shadow:inset 0 0 5px #fff6,0 0 5px #0005;
+}
+.trophy-handle.left{left:8px;transform:rotate(-18deg)}
+.trophy-handle.right{right:8px;transform:rotate(18deg)}
+.trophy-stem{
+ position:absolute;
+ z-index:2;
+ left:56px;
+ top:69px;
+ width:18px;
+ height:35px;
+ background:linear-gradient(90deg,#946016,#ffe69a 35%,#c18a25 70%,#fff0a9);
+ border-left:2px solid #ffe6a1;
+ border-right:2px solid #8c5b13;
+}
+.trophy-base{
+ position:absolute;
+ z-index:3;
+ left:39px;
+ top:99px;
+ width:52px;
+ height:15px;
+ border-radius:5px;
+ background:linear-gradient(90deg,#885711,#f9dc83 30%,#bd8423 65%,#ffe8a0);
+ box-shadow:0 4px 7px #0006;
+}
+.trophy-foot{
+ position:absolute;
+ z-index:3;
+ left:27px;
+ top:113px;
+ width:76px;
+ height:17px;
+ border:2px solid #ffe6a1;
+ border-radius:5px 5px 9px 9px;
+ background:linear-gradient(90deg,#80500f,#f9d979 25%,#c18a25 55%,#ffe69a 80%,#80500f);
+ box-shadow:inset 0 3px 5px #fff7,0 6px 10px #0006;
+}
+@keyframes trophyFloat{to{transform:translateY(-10px) rotateY(8deg) rotateZ(2deg)}}}
+.winner-card h2{
+ font-family:"Playfair Display",serif;
+ font-size:clamp(30px,6vw,55px);color:var(--gold);
+ margin:12px 0;text-shadow:0 0 25px #efc77e66;
+}
+.winner-card p{color:#c5d1e1}
+.winner-card .winner-points{font-size:clamp(35px,7vw,55px);font-weight:900;color:white}
+.winner-card .primary{margin-top:15px}
+#confettiLayer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.confetti-piece{
+ position:absolute;top:-25px;width:10px;height:17px;
+ animation:confettiFall linear forwards;
+}
+@keyframes confettiFall{
+ to{transform:translate3d(var(--drift),110vh,0) rotate(900deg);opacity:.1}
+}
+
+@media(max-width:800px){
+ .screen{padding:15px}
+ .team-grid{grid-template-columns:1fr}
+ .game-grid{grid-template-columns:1fr 1fr}
+ .game-card{min-height:160px;padding:17px}
+ .cube{left:4%;transform:scale(.7)}
+ .crystal{right:5%}
+}
+@media(max-width:520px){
+ .game-grid{grid-template-columns:1fr}
+ .answers{grid-template-columns:1fr}
+ .chest-grid{gap:9px}
+ .chest{min-height:110px;font-size:34px}
+ .judge-buttons{grid-template-columns:1fr}
+ .result-scores{gap:8px}
+ .result-score{padding:15px}
+ .result-score strong{font-size:34px}
+ .hero h1{letter-spacing:6px}
+ .book-stage{height:205px}
+ .topbar{flex-wrap:wrap}
+ .brand{font-size:13px}
+ .timer-fields{grid-template-columns:1fr}
+ .chest-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}\n .chest{min-height:135px}\n .timer-circle{width:78px;height:78px}
+ .live-scoreboard{gap:5px;padding:9px}
+}
+@media(min-width:1200px){
+ .screen{padding:35px}
+ .answer{font-size:17px;min-height:75px}
+}
+</style>
+</head>
+
+<body>
+<div id="particles"></div>
+
+<!-- G‘OLIB EKRANI -->
+<div id="winnerCelebration">
+ <div id="confettiLayer"></div>
+ <div class="winner-card">
+  <div class="winner-trophy">
+   <div class="trophy-handle left"></div>
+   <div class="trophy-handle right"></div>
+   <div class="trophy-cup"></div>
+   <div class="trophy-stem"></div>
+   <div class="trophy-base"></div>
+   <div class="trophy-foot"></div>
+  </div>
+  <div class="eyebrow">OTA • ADABIY BELLASHUV</div>
+  <h2 id="celebrationName">G‘OLIB!</h2>
+  <p>Bugungi bellashuv g‘olibi!</p>
+  <div class="winner-points" id="celebrationScore">0 BALL</div>
+  <p id="celebrationMessage">Ajoyib natija! Tabriklaymiz!</p>
+  <button class="primary" onclick="closeCelebration()">NATIJALARNI KO‘RISH →</button>
+ </div>
+</div>
+
+<section class="screen active" id="home">
+ <div class="float-scene">
+  <div class="shape cube"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="shape crystal"></div>
+  <div class="shape orb"></div>
+ </div>
+ <div class="center">
+  <div class="hero">
+   <div class="eyebrow">Adabiyot • Interaktiv bellashuv</div>
+   <div class="book-stage">
+    <div class="book"><div class="book-pages"></div><div class="book-cover">OTA</div></div>
+   </div>
+   <h1>OTA</h1>
+   <p class="hero-sub">Mehr • Oila • Birlik • Hayot saboqlari</p>
+   <button class="primary" onclick="go('teams')">BELLASHUVNI BOSHLASH →</button>
+  </div>
+ </div>
+ <footer>«OTA» HIKOYASI ASOSIDA • ADABIY BELLASHUV</footer>
+</section>
+
+<section class="screen" id="teams">
+ <div class="topbar">
+  <div class="brand">OTA / BELLASHUV</div>
+  <div class="top-actions">
+   <button class="small-btn" onclick="fullScreen()">⛶ To‘liq ekran</button>
+   <button class="back-btn" onclick="go('home')">← Orqaga</button>
+  </div>
+ </div>
+ <div class="center">
+  <div class="section-title">
+   <div class="eyebrow">Birinchi qadam</div>
+   <h2>Jamoalarni tanlang</h2>
+   <p>Jamoalar nomini kiriting va bellashuvni boshlang.</p>
+  </div>
+
+  <div class="timer-settings">
+   <h3>⏱ HAR BIR BO‘LIM UCHUN ALOHIDA VAQT</h3>
+   <p>Har bir bo‘limga soniya kiriting. 0 yoki bo‘sh qoldirilsa, vaqt cheklanmaydi.</p>
+   <div class="timer-fields">
+    <label>Bilimlar bellashuvi<input id="timer-quiz" type="number" min="0" max="3600" value="0"></label>
+    <label>Sirli sandiq<input id="timer-chest" type="number" min="0" max="3600" value="0"></label>
+    <label>Kim haqida?<input id="timer-who" type="number" min="0" max="3600" value="0"></label>
+    <label>Rost yoki yolg‘on<input id="timer-truth" type="number" min="0" max="3600" value="0"></label>
+    <label>Qaysi biri xato?<input id="timer-wrong" type="number" min="0" max="3600" value="0"></label>
+    <label>Tezkor savollar<input id="timer-fast" type="number" min="0" max="3600" value="0"></label>
+   </div>
+   <div class="timer-actions">
+    <button class="primary" onclick="saveTimerSettings()">VAQTLARNI SAQLASH</button>
+    <button class="secondary" onclick="removeAllTimerSettings()">BARCHA VAQTNI O‘CHIRISH</button>
+   </div>
+   <p id="timerSettingsInfo">Hozircha vaqt belgilanmagan.</p>
+  </div>
+
+  <div class="team-grid">
+   <div class="team-card">
+    <div class="team-tag">01 / BIRINCHI JAMOA</div>
+    <input id="name1" value="ZUKKOLAR" maxlength="22">
+    <div class="score" id="score1">0</div>
+    <div class="score-label">TO‘PLANGAN BALL</div>
+   </div>
+   <div class="team-card gold">
+    <div class="team-tag">02 / IKKINCHI JAMOA</div>
+    <input id="name2" value="BILIMDONLAR" maxlength="22">
+    <div class="score" id="score2">0</div>
+    <div class="score-label">TO‘PLANGAN BALL</div>
+   </div>
+  </div>
+  <div class="center-actions">
+   <button class="primary" onclick="startGames()">O‘YINLARNI BOSHLASH →</button>
+   <p class="hint">Har bir o‘yinda navbat bilan qatnashiladi.</p>
+  </div>
+ </div>
+</section>
+
+<section class="screen" id="games">
+ <div class="topbar">
+  <div class="brand">OTA / O‘YINLAR</div>
+  <div class="top-actions">
+   <button class="small-btn" onclick="fullScreen()">⛶ Ekran</button>
+   <button class="back-btn" onclick="go('teams')">← Jamoalar</button>
+  </div>
+ </div>
+ <div class="center">
+  <div class="section-title">
+   <div class="eyebrow">Bilimingizni sinang</div>
+   <h2>O‘yin turini tanlang</h2>
+   <p id="gameTeamText">Birinchi jamoa boshlaydi.</p>
+  </div>
+  <div class="game-grid">
+   <button class="game-card" onclick="startGame('quiz')">
+    <span class="game-number">01 / TAHLIL</span><h3>Bilimlar bellashuvi</h3>
+    <p>Murakkab savollar va javob variantlari.</p><span class="arrow">↗</span>
+   </button>
+   <button class="game-card" onclick="startGame('chest')">
+    <span class="game-number">02 / SIRLI TOPSHIRIQ</span><h3>Sirli sandiq</h3>
+    <p>O‘quvchi javob beradi, ustoz baholaydi.</p><span class="arrow">↗</span>
+   </button>
+   <button class="game-card" onclick="startGame('who')">
+    <span class="game-number">03 / QAHRAMONLAR</span><h3>Kim haqida?</h3>
+    <p>Ta’rif va xatti-harakatdan qahramonni toping.</p><span class="arrow">↗</span>
+   </button>
+   <button class="game-card" onclick="startGame('truth')">
+    <span class="game-number">04 / MANTIQ</span><h3>Rost yoki yolg‘on</h3>
+    <p>Hikoyadagi voqealarni tahlil qiling.</p><span class="arrow">↗</span>
+   </button>
+   <button class="game-card" onclick="startGame('wrong')">
+    <span class="game-number">05 / DIQQAT</span><h3>Qaysi biri xato berilgan?</h3>
+    <p>Hikoya haqidagi noto‘g‘ri ma’lumotni toping.</p><span class="arrow">↗</span>
+   </button>
+   <button class="game-card" onclick="startGame('fast')">
+    <span class="game-number">06 / TEZKORLIK</span><h3>Tezkor savollar</h3>
+    <p>Qisqa, lekin o‘ylantiradigan savollar.</p><span class="arrow">↗</span>
+   </button>
+  </div>
+  <div class="action-row">
+   <button class="secondary" onclick="showResults()">Natijalarni ko‘rish</button>
+  </div>
+ </div>
+</section>
+
+<section class="screen" id="game">
+ <div class="topbar">
+  <div class="brand">OTA / BELLASHUV</div>
+  <div class="turn-pill" id="turnLabel">1-JAMOA NAVBATI</div>
+  <button class="back-btn" onclick="go('games')">✕ Chiqish</button>
+ </div>
+
+ <!-- JONLI SCOREBOARD -->
+ <div class="live-scoreboard" id="liveScoreboard">
+  <div class="live-team" id="liveTeam0">
+   <span class="live-team-name" id="liveName1">ZUKKOLAR</span>
+   <span class="live-team-score" id="liveScore1">0</span>
+  </div>
+  <div class="score-vs">VS</div>
+  <div class="live-team" id="liveTeam1">
+   <span class="live-team-name" id="liveName2">BILIMDONLAR</span>
+   <span class="live-team-score" id="liveScore2">0</span>
+  </div>
+  <div class="live-turn" id="liveTurn">1-JAMOA NAVBATI</div>
+ </div>
+
+ <div class="play-area">
+  <div class="game-head">
+   <div id="gameName" class="eyebrow">SAVOL-JAVOB</div>
+   <div id="pointsLabel" class="turn-pill">+10 BALL</div>
+  </div>
+  <div class="progress"><span id="progressBar"></span></div>
+  <div id="gameContent"></div>
+ </div>
+</section>
+
+<section class="screen" id="results">
+ <div class="topbar">
+  <div class="brand">OTA / NATIJA</div>
+  <button class="back-btn" onclick="go('games')">← O‘yinlarga qaytish</button>
+ </div>
+ <div class="center result-winner">
+  <div class="eyebrow">Bellashuv yakunlandi</div>
+  <h1 id="winnerTitle">G‘OLIB!</h1>
+  <p id="winnerDesc" style="color:var(--muted)">Ajoyib bellashuv!</p>
+  <div class="result-scores">
+   <div class="result-score">
+    <span id="resultName1">ZUKKOLAR</span>
+    <strong id="resultScore1">0</strong><small>ball</small>
+   </div>
+   <div class="result-score">
+    <span id="resultName2">BILIMDONLAR</span>
+    <strong id="resultScore2">0</strong><small>ball</small>
+   </div>
+  </div>
+  <button class="primary" onclick="resetAll()">QAYTA BOSHLASH ↻</button>
+ </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<!-- MUSIQA FAYLLARI -->
+<audio id="startMusic" src="audio/boshlanish.mp3" loop preload="auto"></audio>
+<audio id="winnerMusic" src="audio/golib.mp3" preload="auto"></audio>
+
+<script>
+const $=id=>document.getElementById(id);
+
+let teams=[
+ {name:"ZUKKOLAR",score:0},
+ {name:"BILIMDONLAR",score:0}
+];
+
+let active=0,gameType="",index=0,answered=false;
+let gameQuestions=[];
+let chestDone=0,chestCurrent=-1;
+let chestUsed=new Set();
+let chestJudged=false;
+let chestDeck=[];
+let audioCtx=null;
+let currentQuestionAudio=null;
+let toastTimeout=null;
+let confettiTimeout=null;
+
+let timerSettings={
+ quiz:0,chest:0,who:0,truth:0,wrong:0,fast:0
+};
+
+let timerInterval=null;
+let timerRemaining=0;
+let timerExpired=false;
+
+const sectionNames={
+ quiz:"Bilimlar bellashuvi",
+ chest:"Sirli sandiq",
+ who:"Kim haqida?",
+ truth:"Rost yoki yolg‘on",
+ wrong:"Qaysi biri xato berilgan?",
+ fast:"Tezkor savollar"
+};
+
+/* MUSIQA BOSHQARUVI */
+
+function stopAllMusic(){
+ $("startMusic").pause();
+ $("startMusic").currentTime=0;
+ $("winnerMusic").pause();
+ $("winnerMusic").currentTime=0;
+}
+
+function playStartMusic(){
+ const start=$("startMusic");
+ $("winnerMusic").pause();
+ $("winnerMusic").currentTime=0;
+ start.currentTime=0;
+
+ start.play().catch(()=>{
+  toast("Boshlanish musiqasini ochib bo‘lmadi. audio/boshlanish.mp3 faylini tekshiring.");
+ });
+}
+
+function playWinnerMusic(){
+ const start=$("startMusic");
+ const winner=$("winnerMusic");
+
+ start.pause();
+ start.currentTime=0;
+
+ winner.currentTime=0;
+ winner.play().catch(()=>{
+  toast("G‘olib musiqasini ochib bo‘lmadi. audio/golib.mp3 faylini tekshiring.");
+ });
+}
+
+/* VAQT SOZLAMALARI */
+
+function saveTimerSettings(){
+ for(const section of Object.keys(timerSettings)){
+  const input=$("timer-"+section);
+  const raw=input.value.trim();
+
+  if(raw===""){
+   timerSettings[section]=0;
+   continue;
+  }
+
+  const seconds=Number(raw);
+
+  if(!Number.isInteger(seconds)||seconds<0||seconds>3600){
+   toast(sectionNames[section]+": 0 dan 3600 gacha soniya kiriting!");
+   input.focus();
+   return;
+  }
+
+  timerSettings[section]=seconds;
+ }
+
+ updateTimerSettingsInfo();
+ toast("Barcha bo‘limlarning vaqt sozlamalari saqlandi!");
+}
+
+function removeAllTimerSettings(){
+ Object.keys(timerSettings).forEach(section=>{
+  timerSettings[section]=0;
+  $("timer-"+section).value=0;
+ });
+
+ updateTimerSettingsInfo();
+ toast("Barcha bo‘limlarda vaqt o‘chirildi!");
+}
+
+function updateTimerSettingsInfo(){
+ const activeSettings=Object.entries(timerSettings)
+  .filter(([key,value])=>value>0)
+  .map(([key,value])=>sectionNames[key]+": "+value+" soniya");
+
+ $("timerSettingsInfo").textContent=activeSettings.length
+  ? "Belgilangan vaqtlar: "+activeSettings.join(" • ")
+  : "Hozircha vaqt belgilanmagan. Barcha bo‘limlar vaqtsiz ishlaydi.";
+}
+
+function stopTimer(){
+ if(timerInterval){
+  clearInterval(timerInterval);
+  timerInterval=null;
+ }
+}
+
+function hideTimer(){
+ const display=$("timerDisplay");
+ if(display)display.classList.remove("active");
+ stopTimer();
+}
+
+function startTimer(onTimeUp){
+ stopTimer();
+
+ const seconds=timerSettings[gameType]||0;
+ const display=$("timerDisplay");
+
+ if(!display||seconds<=0){
+  if(display)display.classList.remove("active");
+  return;
+ }
+
+ timerRemaining=seconds;
+ timerExpired=false;
+
+ display.classList.add("active");
+ updateTimerDisplay();
+
+ timerInterval=setInterval(()=>{
+  timerRemaining--;
+  updateTimerDisplay();
+
+  if(timerRemaining<=0){
+   stopTimer();
+   timerExpired=true;
+   onTimeUp();
+  }
+ },1000);
+}
+
+function updateTimerDisplay(){
+ const number=$("timerNumber");
+ const circle=$("timerCircle");
+
+ if(!number||!circle)return;
+
+ number.textContent=timerRemaining;
+ circle.classList.toggle("warning",timerRemaining<=10);
+}
+
+/* AUDIO 1–26 */
+
+const questionAudioFiles=Array.from(
+ {length:26},(_,i)=>`audio${i+1}.mp3`
+);
+
+function playQuestionAudio(){
+ const offsets={quiz:0,who:5,truth:10,fast:15,wrong:20};
+ if(gameType==="chest")return;
+
+ const audioIndex=offsets[gameType]+index;
+ const file=questionAudioFiles[audioIndex];
+
+ if(audioIndex<0||audioIndex>=26||!file){
+  toast("Bu savol uchun audio topilmadi!");
+  return;
+ }
+
+ stopQuestionAudio();
+ currentQuestionAudio=new Audio("audio/"+file);
+
+ currentQuestionAudio.play().catch(()=>{
+  toast("Audio faylni ochib bo‘lmadi. Fayl nomini tekshiring.");
+ });
+}
+
+function stopQuestionAudio(){
+ if(currentQuestionAudio){
+  currentQuestionAudio.pause();
+  currentQuestionAudio.currentTime=0;
+  currentQuestionAudio=null;
+ }
+}
+
+/* PARTICLES */
+
+function makeParticles(){
+ const root=$("particles");
+ for(let i=0;i<32;i++){
+  const p=document.createElement("i");
+  p.className="particle";
+  p.style.left=Math.random()*100+"%";
+  p.style.animationDuration=(8+Math.random()*14)+"s";
+  p.style.animationDelay=(-Math.random()*18)+"s";
+  p.style.opacity=.2+Math.random()*.7;
+  root.appendChild(p);
+ }
+}
+makeParticles();
+
+/* SOUND EFFECTS */
+
+function sound(type){
+ try{
+  audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+  const sounds={
+   click:[430,.06],good:[680,.17],bad:[180,.23],win:[900,.35]
+  };
+  const [freq,duration]=sounds[type]||sounds.click;
+  const osc=audioCtx.createOscillator();
+  const gain=audioCtx.createGain();
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.type="sine";
+  osc.frequency.value=freq;
+  gain.gain.setValueAtTime(.075,audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
+  osc.start();
+  osc.stop(audioCtx.currentTime+duration);
+ }catch(e){}
+}
+
+/* TOAST */
+
+function toast(message){
+ $("toast").textContent=message;
+ $("toast").classList.add("show");
+
+ clearTimeout(toastTimeout);
+ toastTimeout=setTimeout(()=>{
+  $("toast").classList.remove("show");
+ },2300);
+}
+
+/* NAVIGATION */
+
+function go(id){
+ if(id!=="game")hideTimer();
+
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ $(id).classList.add("active");
+ sound("click");
+ window.scrollTo(0,0);
+}
+
+function fullScreen(){
+ if(!document.fullscreenElement){
+  document.documentElement.requestFullscreen?.().catch(()=>{
+   toast("To‘liq ekran rejimi mavjud emas.");
+  });
+ }else{
+  document.exitFullscreen?.();
+ }
+}
+
+/* JONLI SCOREBOARD */
+
+function updateLiveScoreboard(){
+ $("liveName1").textContent=teams[0].name;
+ $("liveName2").textContent=teams[1].name;
+
+ $("liveScore1").textContent=teams[0].score;
+ $("liveScore2").textContent=teams[1].score;
+
+ $("liveTurn").textContent=teams[active].name+" NAVBATI";
+
+ $("liveTeam0").classList.toggle("active-team",active===0);
+ $("liveTeam1").classList.toggle("active-team",active===1);
+}
+
+function animateScore(teamIndex){
+ const scoreElement=$(teamIndex===0?"liveScore1":"liveScore2");
+
+ if(!scoreElement)return;
+
+ scoreElement.classList.remove("bump");
+ void scoreElement.offsetWidth;
+ scoreElement.classList.add("bump");
+}
+
+/* SCORES */
+
+function updateScores(){
+ $("score1").textContent=teams[0].score;
+ $("score2").textContent=teams[1].score;
+
+ updateLiveScoreboard();
+}
+
+function addPoints(amount){
+ teams[active].score+=amount;
+ updateScores();
+ animateScore(active);
+}
+
+function switchTeam(){
+ active=1-active;
+ $("turnLabel").textContent=teams[active].name+" NAVBATI";
+ updateLiveScoreboard();
+}
+
+/* START */
+
+function startGames(){
+ teams[0].name=$("name1").value.trim()||"1-JAMOA";
+ teams[1].name=$("name2").value.trim()||"2-JAMOA";
+
+ teams[0].score=0;
+ teams[1].score=0;
+ active=0;
+
+ updateScores();
+
+ $("gameTeamText").textContent=teams[0].name+" birinchi bo‘lib boshlaydi.";
+
+ // Bellashuv boshlanishida musiqa yoqiladi
+ playStartMusic();
+
+ go("games");
+}
+
+/* SAVOLLAR */
+
+const questions={
+ quiz:[
+  {
+   q:"Chol nima sababdan daryo bo‘yiga tez-tez borishni odat qilgan?",
+   a:["Yoshligini eslash va xayol surish uchun.","Baliq ovlash uchun.","Do‘stlari bilan uchrashish uchun.","Dehqonchilik ishlarini kuzatish uchun"],
+   c:0
+  },
+  {
+   q:"Hamidulloning oilasidagi kelishmovchilikning boshlanishiga nima sabab bo‘lgan?",
+   a:["Er-xotin o‘rtasidagi moddiy muammo.","Qo‘shnining tovug‘i ekinlarni payhon qilishi.","Farzandlar tarbiyasi borasidagi tortishuv.","Ishdagi muvaffaqiyatsizlik."],
+   c:1
+  },
+  {
+   q:"Ota jurnalist o‘g‘liga qanday muhim hayotiy saboq beradi?",
+   a:["Har qanday vaziyatda rahbarlarni maqtash kerak.","Yozgan fikriga ishonmasa, uni yozmasligi kerak.","Ko‘proq maqola yozish insonni ulug‘laydi.","Mashhurlik haqiqatdan muhimroq."],
+   c:1
+  },
+  {
+   q:"Ota nima uchun farzandlarini bir dasturxon atrofida to‘plashni istaydi?",
+   a:["Ulardan moddiy yordam olish uchun.","Oilaviy muammolarni muhokama qilish uchun.","Farzandlari bilan birga bo‘lib, sog‘inchini bosish uchun.","Ularga yangi vazifalar topshirish uchun."],
+   c:2
+  },
+  {
+   q:"Hikoya yakunida otaning qahramonligi qanday namoyon bo‘ladi?",
+   a:["O‘z boyligini boshqalarga ulashadi.","Cho‘kayotgan bolani qutqarish uchun o‘zini suvga tashlaydi.","Daryoning narigi sohiliga suzib o‘tadi.","Bolalarni ko‘prikdan qaytaradi."],
+   c:1
+  }
+ ],
+
+ who:[
+  {
+   q:"Otasi tomonidan «Chaman qizim» deb erkalatiladigan qahramon kim?",
+   a:["Hamidulloning xotini.","Kenja kelin.","Gulira’no.","Cholning kampiri."],
+   c:2
+  },
+  {
+   q:"Oiladagi farzandlardan qaysi biri xo‘jalikda rais bo‘lib ishlaydi?",
+   a:["To‘ng‘ich o‘g‘il.","Jurnalist o‘g‘il.","Hamidullo.","Kenja o‘g‘il."],
+   c:0
+  },
+  {
+   q:"Toshkentda yashaydigan va vazir lavozimida ishlaydigan qahramon kim?",
+   a:["Ikkinchi o‘g‘il.","To‘ng‘ich o‘g‘il.","Jurnalist o‘g‘il.","Jo‘ravoy."],
+   c:0
+  },
+  {
+   q:"Otasining xizmatini qilib, mashinada uni olib yuradigan va hazilkashligi bilan ajralib turadigan kim?",
+   a:["Hamidullo.","Kenja o‘g‘il.","Jurnalist o‘g‘il.","Rais o‘g‘il."],
+   c:1
+  },
+  {
+   q:"Hikoya yakunida bolani qutqarayotgan otaning oshnasi — vazirning sinfdoshi kim edi?",
+   a:["Hamidullo.","Jo‘ravoy.","Kenja o‘g‘il.","Jurnalist o‘g‘il."],
+   c:1
+  }
+ ],
+
+ truth:[
+  {q:"Cholning yetti o‘g‘li va bir qizi bor.",a:["ROST","YOLG‘ON"],c:0},
+  {q:"Hamidullo xotiniga qo‘l ko‘targanini ota ma'qullaydi.",a:["ROST","YOLG‘ON"],c:1},
+  {q:"Hikoyada jurnalist o‘g‘il o‘z yozgan fikrlariga doimo ishonishi kerakligi ta'kidlanadi.",a:["ROST","YOLG‘ON"],c:1},
+  {q:"Ota farzandlarining bir-biriga yaqin va ahil bo‘lishini oilaning mustahkamligi deb biladi.",a:["ROST","YOLG‘ON"],c:0},
+  {q:"Hikoya yakunida chol bolani qutqarishga muvaffaq bo‘ladi va o‘zi ham sog‘-salomat qirg‘oqqa chiqadi.",a:["ROST","YOLG‘ON"],c:1}
+ ],
+
+ fast:[
+  {
+   q:"Chol daryo bo‘yiga borganda odatda nima qiladi?",
+   a:["Tasbeh o‘girib, oqar suvga tikilib xayol suradi.","Kitob o‘qiydi.","Baliq ovlaydi.","Bolalar bilan suhbatlashadi."],
+   c:0
+  },
+  {
+   q:"Kenja o‘g‘il otasini qanday hazilomuz nom bilan ataydi?",
+   a:["Vazir.","Janob direktor.","Prezident.","Boshliq."],
+   c:2
+  },
+  {
+   q:"Ota jurnalist o‘g‘lining qaysi xususiyatini tanqid qiladi?",
+   a:["Kam maqola yozishini.","O‘ylagan fikri bilan yozgan fikri bir-biriga mos kelmasligini.","Ko‘p sayohat qilishini.","Oilasiга vaqt ajratmasligini."],
+   c:1
+  },
+  {
+   q:"Ota bolalariga niyat haqida qanday fikr bildiradi?",
+   a:["Inson avvalo niyatini to‘g‘ri qilishi kerak.","Faqat boylikni maqsad qilish kerak.","Boshqalarning fikriga qarab yashash kerak.","Rejasiz yashash yaxshiroq."],
+   c:0
+  },
+  {
+   q:"Hikoya oxirida cholning do‘ppisi qayerda ko‘rinadi?",
+   a:["Daryo oqimida uzoqlashib borayotgan holda.","Ko‘prik ustida.","Qirg‘oqdagi daraxt tagida.","Bolaning qo‘lida."],
+   c:0
+  }
+ ]
+};
+
+const wrongQuestions=[
+ {
+  q:"Cholning xarakteriga mos kelmaydigan xususiyatni toping.",
+  a:["Farzandlariga mehribon.","Hayotiy tajribaga ega.","Oiladagi birlikni qadrlaydi.","Farzandlarining muammolariga befarq."],
+  c:3
+ },
+ {
+  q:"Hamidulloning xatti-harakatiga noto‘g‘ri baho berilgan fikrni aniqlang.",
+  a:["U qo‘shnilar bilan tinch munosabatda bo‘lishni istaydi.","Xotiniga nisbatan noto‘g‘ri munosabatda bo‘ladi.","Otasining tanbehini qabul qiladi.","Otasi uning xotiniga qo‘l ko‘tarishini ma'qullaydi."],
+  c:3
+ },
+ {
+  q:"Hikoyadagi jurnalist o‘g‘ilga tegishli bo‘lmagan ma'lumotni toping.",
+  a:["Gazetada ishlaydi.","Uning kasbi so‘z va axborot bilan bog‘liq.","Otasi uning yozganlari va amallari bir-biriga mos bo‘lishini istaydi.","U vazir lavozimida ishlaydi."],
+  c:3
+ },
+ {
+  q:"Asarning asosiy g‘oyasiga zid bo‘lgan xulosani toping.",
+  a:["Oiladagi birlik insonlarni birlashtiradi.","Mehr-oqibat insoniylikning muhim belgisidir.","Inson faqat o‘z manfaatini o‘ylab yashashi kerak.","O‘zaro hurmat oilaning mustahkamligini ta'minlaydi."],
+  c:2
+ },
+ {
+  q:"Hikoyaning yakuniy voqeasiga mos kelmaydigan ma'lumotni aniqlang.",
+  a:["Chol daryo bo‘yida o‘tirganida suvda bolani ko‘rib qoladi.","U bolani qutqarish uchun suvga tushadi.","Bolani qirg‘oqqa olib chiqishga muvaffaq bo‘ladi.","Bolani qutqarib, o‘zi ham bemalol qirg‘oqqa chiqadi."],
+  c:3
+ },
+ {
+  q:"Quyidagi xulosalardan qaysi biri asarning mazmuniga zid?",
+  a:["Hayotiy tajriba inson uchun muhim saboqdir.","Oila birdamligi katta qadriyatdir.","Mehr va yordam insonni ulug‘laydi.","Insonning qadrini faqat moddiy boyligi belgilaydi."],
+  c:3
+ }
+];
+
+const chestQuestions=[
+ {
+  q:"Nima uchun hikoyada ota obrazi asarning markaziy qahramoni sifatida tasvirlangan?",
+  a:"Chunki ota oilaning birligi, farzandlar tarbiyasi va insoniy qadriyatlar haqida qayg‘uradi. Uning nasihatlari asarning asosiy g‘oyasini ochishga xizmat qiladi."
+ },
+ {
+  q:"Hamidullo voqeasini tahlil qiling. Bu vaziyatda qanday axloqiy xatoga yo‘l qo‘yilgan?",
+  a:"Hamidullo oilaviy kelishmovchilikni to‘g‘ri yo‘l bilan hal qilish o‘rniga noto‘g‘ri munosabatda bo‘ladi. Muammolarni hurmat, sabr va muloqot orqali hal qilish kerak."
+ },
+ {
+  q:"Jurnalist o‘g‘ilga berilgan nasihatni bugungi axborot asri bilan bog‘lab tushuntiring.",
+  a:"Bugungi kunda noto‘g‘ri axborot tez tarqalishi mumkin. Shuning uchun jurnalist ma’lumotni tekshirishi, haqiqatga asoslanishi va o‘z so‘zi uchun javobgar bo‘lishi kerak."
+ },
+ {
+  q:"«O‘zbekning birligi, kuchi oilada» degan fikrni hayotiy misol bilan izohlang.",
+  a:"Oila a’zolari bir-birini qo‘llab-quvvatlasa, qiyinchiliklarni birgalikda yengadi. O‘zaro hurmat va ishonch oilani mustahkamlaydi."
+ },
+ {
+  q:"Hikoyaning yakunidagi voqea bilan otaning oldingi nasihatlari o‘rtasida qanday bog‘liqlik bor?",
+  a:"Otaning nasihatlari faqat gapda qolmaydi. Yakuniy voqeada uning boshqalarga yordam berishga tayyorligi amalda namoyon bo‘ladi."
+ },
+ {
+  q:"Sizningcha, hikoyaning «OTA» deb nomlanishi qanday ramziy ma’noga ega?",
+  a:"Ota nomi mehr, tarbiya, hayotiy tajriba, mas’uliyat va oilaviy birlikni ifodalaydi. Asardagi voqealar orqali ota timsolining ahamiyati ochiladi."
+ }
+];
+
+/* O‘YINNI BOSHLASH */
+
+function startGame(type){
+ stopQuestionAudio();
+ hideTimer();
+
+ gameType=type;
+ index=0;
+ answered=false;
+
+ chestDone=0;
+ chestCurrent=-1;
+ chestUsed=new Set();
+ chestJudged=false;
+
+ const titles={
+  quiz:"BILIMLAR BELLASHUVI",
+  who:"KIM HAQIDA?",
+  truth:"ROST YOKI YOLG‘ON",
+  fast:"TEZKOR SAVOLLAR",
+  chest:"SIRLI SANDIQ",
+  wrong:"QAYSI BIRI XATO BERILGAN?"
+ };
+
+ $("gameName").textContent=titles[type];
+ $("turnLabel").textContent=teams[active].name+" NAVBATI";
+ $("pointsLabel").textContent=type==="chest"?"+15 BALL":"+10 BALL";
+
+ updateLiveScoreboard();
+ go("game");
+
+ if(type==="chest"){
+  prepareChestDeck();
+  renderChest();
+ }else if(type==="wrong"){
+  gameQuestions=wrongQuestions;
+  renderQuestion();
+ }else{
+  gameQuestions=questions[type];
+  renderQuestion();
+ }
+}
+
+/* SAVOLNI CHIQARISH */
+
+function renderQuestion(){
+ const q=gameQuestions[index];
+
+ if(!q){
+  finishGame();
+  return;
+ }
+
+ stopQuestionAudio();
+ hideTimer();
+ answered=false;
+
+ $("progressBar").style.width=(index/gameQuestions.length*100)+"%";
+
+ $("gameContent").innerHTML=`
+ <div class="question-box">
+  <div class="question-count">SAVOL ${index+1} / ${gameQuestions.length}</div>
+
+  <div class="timer-display" id="timerDisplay">
+   <div class="timer-circle" id="timerCircle">
+    <div class="timer-number" id="timerNumber">0</div>
+    <div class="timer-caption">SONIYA</div>
+   </div>
+  </div>
+
+  <h2>${q.q}</h2>
+
+  <button class="secondary" onclick="playQuestionAudio()" style="margin-bottom:25px;font-weight:900;border-color:#67b6ff88">
+   🔊 SAVOLNI ESHITISH
+  </button>
+
+  <div class="answers">
+   ${q.a.map((a,i)=>`
+    <button class="answer" onclick="chooseAnswer(${i})">
+     ${String.fromCharCode(65+i)}. ${a}
+    </button>
+   `).join("")}
+  </div>
+
+  <div class="feedback" id="feedback"></div>
+  <div class="next-row">
+   <button class="primary next-btn" id="nextBtn" onclick="nextQuestion()">DAVOM ETISH →</button>
+  </div>
+ </div>`;
+
+ startTimer(timeUpForQuestion);
+}
+
+/* SAVOL VAQTI TUGASHI */
+
+function timeUpForQuestion(){
+ if(answered)return;
+
+ answered=true;
+ stopQuestionAudio();
+
+ const q=gameQuestions[index];
+ const buttons=document.querySelectorAll(".answer");
+
+ buttons.forEach((b,i)=>{
+  b.disabled=true;
+  if(i===q.c)b.classList.add("correct");
+ });
+
+ sound("bad");
+
+ $("feedback").textContent="VAQT TUGADI! JAVOB BERILMADI.";
+ $("feedback").className="feedback bad";
+
+ $("nextBtn").classList.add("show");
+ toast("Vaqt tugadi! Bu savol noto‘g‘ri hisoblandi.");
+}
+
+/* JAVOBNI TEKSHIRISH */
+
+function chooseAnswer(choice){
+ if(answered)return;
+
+ answered=true;
+ hideTimer();
+
+ const q=gameQuestions[index];
+ const buttons=document.querySelectorAll(".answer");
+
+ buttons.forEach((b,i)=>{
+  b.disabled=true;
+  if(i===q.c)b.classList.add("correct");
+  if(i===choice&&choice!==q.c)b.classList.add("wrong");
+ });
+
+ if(choice===q.c){
+  addPoints(10);
+  sound("good");
+  $("feedback").textContent="TO‘G‘RI JAVOB! +10 BALL";
+  $("feedback").className="feedback good";
+ }else{
+  sound("bad");
+  $("feedback").textContent="NOTO‘G‘RI. TO‘G‘RI JAVOB: "+q.a[q.c];
+  $("feedback").className="feedback bad";
+ }
+
+ $("nextBtn").classList.add("show");
+}
+
+/* KEYINGI SAVOL */
+
+function nextQuestion(){
+ if(!answered)return;
+
+ stopQuestionAudio();
+ hideTimer();
+
+ if(index+1<gameQuestions.length){
+  index++;
+  switchTeam();
+  renderQuestion();
+ }else{
+  finishGame();
+ }
+}
+
+/* O‘YIN YAKUNI */
+
+function finishGame(){
+ stopQuestionAudio();
+ hideTimer();
+
+ $("progressBar").style.width="100%";
+
+ $("gameContent").innerHTML=`
+ <div class="question-box">
+  <div class="eyebrow">O‘yin yakunlandi</div>
+  <h2>Ajoyib bellashuv!</h2>
+  <p style="color:var(--muted)">Keyingi o‘yinda ham omad tilaymiz.</p>
+  <button class="primary" onclick="go('games')">O‘YINLARGA QAYTISH</button>
+ </div>`;
+
+ sound("win");
+}
+
+/* SIRLI SANDIQ — 8 TA TASODIFIY SANDIQ */
+
+function prepareChestDeck(){
+ chestDeck=[
+  ...chestQuestions.map((item,i)=>({
+   type:"question",
+   question:item,
+   originalIndex:i
+  })),
+  {type:"bonus",points:[5,10,15,20][Math.floor(Math.random()*4)]},
+  {type:"penalty",points:-[5,10,15][Math.floor(Math.random()*3)]}
+ ];
+
+ for(let i=chestDeck.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [chestDeck[i],chestDeck[j]]=[chestDeck[j],chestDeck[i]];
+ }
+}
+
+function renderChest(){
+ stopQuestionAudio();
+ hideTimer();
+
+ $("progressBar").style.width=(chestDone/8*100)+"%";
+
+ $("gameContent").innerHTML=`
+ <div class="question-box">
+  <div class="question-count">SIRLI SANDIQ • ${chestDone}/8</div>
+  <h2>Sirli sandiqdan birini tanlang</h2>
+  <p style="color:var(--muted)">
+   Sandiqlarda savol, bonus yoki ball ayiruvchi jarima bo‘lishi mumkin.
+  </p>
+
+  <div class="chest-grid">
+   ${chestDeck.map((item,i)=>`
+    <button class="chest ${chestUsed.has(i)?"opened":""}"
+     id="chest${i}"
+     onclick="openChest(${i})"
+     ${chestUsed.has(i)||chestCurrent!==-1?"disabled":""}>
+     <span class="chest-object">
+      <span class="chest-lid"></span>
+      <span class="chest-base"></span>
+      <span class="chest-lock"></span>
+     </span>
+     <span class="chest-label">
+      ${chestUsed.has(i)?"OCHILGAN":"SANDIQ "+(i+1)}
+     </span>
+    </button>
+   `).join("")}
+  </div>
+
+  <div id="chestTask"></div>
+ </div>`;
+}
+
+function openChest(i){
+ if(chestUsed.has(i)){
+  toast("Bu sandiq avval ochilgan!");
+  return;
+ }
+
+ if(chestCurrent!==-1){
+  toast("Avval tanlangan sandiqni baholang!");
+  return;
+ }
+
+ if(chestDone>=8){
+  toast("Barcha sandiqlar ochib bo‘lingan!");
+  return;
+ }
+
+ chestCurrent=i;
+ chestJudged=false;
+
+ document.querySelectorAll(".chest").forEach(btn=>{
+  btn.disabled=true;
+ });
+
+ const selectedChest=$("chest"+i);
+ selectedChest.classList.add("opened");
+
+ const item=chestDeck[i];
+
+ if(item.type==="bonus"||item.type==="penalty"){
+  chestUsed.add(i);
+  chestJudged=true;
+  chestDone++;
+
+  addPoints(item.points);
+  sound(item.type==="bonus"?"win":"bad");
+
+  $("progressBar").style.width=(chestDone/8*100)+"%";
+  const isBonus=item.type==="bonus";
+  const amount=Math.abs(item.points);
+
+  $("chestTask").innerHTML=`
+   <div class="chest-question">
+    <div class="question-count">${isBonus?"BONUS SANDIQ":"JARIMA SANDIQ"}</div>
+    <h3 style="color:${isBonus?"var(--green)":"var(--red)"}">${isBonus?"OMAD!":"AFSUS!"}</h3>
+    <p style="font-size:19px;color:var(--muted)">${isBonus?"Bonus sandiqdan ball yutdingiz!":"Jarima sandiqdan ball ayrildi."}</p>
+    <div style="
+     font-size:clamp(45px,9vw,70px);
+     font-weight:900;
+     color:${isBonus?"var(--gold)":"var(--red)"};
+     text-shadow:0 0 25px #efc77e77;
+     margin:20px 0">
+     ${item.points>0?"+":""}${item.points} BALL
+    </div>
+   </div>
+   <div class="teacher-panel">
+    <h3>${isBonus?"BONUS QO‘SHILDI":"BALL AYIRILDI"}</h3>
+    <p style="color:${isBonus?"var(--green)":"var(--red)"};font-weight:900">
+     ${teams[active].name} jamoasining hisobi ${item.points>0?"+"+amount:"−"+amount} ballga o‘zgardi.
+    </p>
+    <button class="primary" style="margin-top:18px" onclick="nextChest()">
+     ${chestDone>=8?"O‘YINNI YAKUNLASH":"KEYINGI SANDIQ →"}
+    </button>
+   </div>`;
+  return;
+ }
+
+ const c=item.question;
+
+ $("chestTask").innerHTML=`
+  <div class="chest-question">
+   <div class="question-count">SANDIQ ${i+1} • TOPSHIRIQ</div>
+   <div class="timer-display" id="timerDisplay">
+    <div class="timer-circle" id="timerCircle">
+     <div class="timer-number" id="timerNumber">0</div>
+     <div class="timer-caption">SONIYA</div>
+    </div>
+   </div>
+   <h3>${c.q}</h3>
+   <p style="color:var(--muted)">
+    O‘quvchi javobini tinglang. So‘ng ustoz baholaydi.
+   </p>
+   <details style="margin-top:15px;text-align:left">
+    <summary style="color:var(--gold);cursor:pointer">Ustoz uchun javob namunasi</summary>
+    <p style="color:#d7e1ef;line-height:1.7">${c.a}</p>
+   </details>
+  </div>
+  <div class="teacher-panel">
+   <h3>USTOZ BAHOLASHI</h3>
+   <p style="color:var(--muted);font-size:13px">
+    O‘quvchi javobini eshitgach, mos tugmani tanlang.
+   </p>
+   <div class="judge-buttons">
+    <button class="judge correct" onclick="judgeChest(true)">✓ TO‘G‘RI — 15 BALL</button>
+    <button class="judge incorrect" onclick="judgeChest(false)">✕ NOTO‘G‘RI — 0 BALL</button>
+   </div>
+  </div>`;
+
+ startTimer(timeUpForChest);
+ sound("click");
+}
+
+function timeUpForChest(){
+ if(chestCurrent===-1||chestJudged)return;
+ toast("Sandiq vaqti tugadi! 0 ball.");
+ judgeChest(false,true);
+}
+
+function judgeChest(correct,expired=false){
+ if(chestCurrent===-1||chestJudged)return;
+
+ const panel=document.querySelector(".teacher-panel");
+ if(!panel)return;
+
+ chestJudged=true;
+ hideTimer();
+ chestUsed.add(chestCurrent);
+
+ panel.querySelectorAll("button").forEach(b=>{
+  b.disabled=true;
+ });
+
+ if(correct){
+  addPoints(15);
+  sound("good");
+  panel.innerHTML+=`
+   <div class="feedback good">TO‘G‘RI! JAMOAGA 15 BALL BERILDI.</div>`;
+ }else{
+  sound("bad");
+  panel.innerHTML+=`
+   <div class="feedback bad">${expired?"VAQT TUGADI!":"NOTO‘G‘RI!"} 0 BALL.</div>`;
+ }
+
+ chestDone++;
+ $("progressBar").style.width=(chestDone/8*100)+"%";
+
+ const next=document.createElement("button");
+ next.className="primary";
+ next.style.marginTop="18px";
+ next.textContent=chestDone>=8?"O‘YINNI YAKUNLASH":"KEYINGI SANDIQ →";
+ next.onclick=nextChest;
+ panel.appendChild(next);
+}
+
+function nextChest(){
+ if(chestDone>=8){
+  chestCurrent=-1;
+  finishGame();
+  return;
+ }
+
+ chestCurrent=-1;
+ chestJudged=false;
+ switchTeam();
+ renderChest();
+}
+
+/* KONFETTI */
+
+function launchConfetti(){
+ const layer=$("confettiLayer");
+ layer.innerHTML="";
+
+ const colors=["#efc77e","#67b6ff","#70e5ed","#4be0a0","#ff727e","#ffffff"];
+
+ for(let i=0;i<150;i++){
+  const piece=document.createElement("div");
+  piece.className="confetti-piece";
+
+  piece.style.left=Math.random()*100+"%";
+  piece.style.background=colors[Math.floor(Math.random()*colors.length)];
+  piece.style.animationDuration=(3+Math.random()*3)+"s";
+  piece.style.animationDelay=(Math.random()*1.5)+"s";
+  piece.style.setProperty("--drift",(Math.random()*300-150)+"px");
+  piece.style.width=(6+Math.random()*8)+"px";
+  piece.style.height=(9+Math.random()*13)+"px";
+
+  layer.appendChild(piece);
+ }
+
+ clearTimeout(confettiTimeout);
+ confettiTimeout=setTimeout(()=>{
+  layer.innerHTML="";
+ },7000);
+}
+
+/* G‘OLIB EKRANINI OCHISH */
+
+function showWinnerCelebration(){
+ const winnerScreen=$("winnerCelebration");
+
+ if(teams[0].score===teams[1].score){
+  $("celebrationName").textContent="DURRANG!";
+  $("celebrationScore").textContent=teams[0].score+" : "+teams[1].score;
+  $("celebrationMessage").textContent="Ikki jamoa ham ajoyib natija ko‘rsatdi!";
+ }else{
+  const winnerIndex=teams[0].score>teams[1].score?0:1;
+  const winner=teams[winnerIndex];
+
+  $("celebrationName").textContent=winner.name+" G‘OLIB!";
+  $("celebrationScore").textContent=winner.score+" BALL";
+  $("celebrationMessage").textContent="Tabriklaymiz! Siz bugungi bellashuv g‘olibisiz!";
+ }
+
+ winnerScreen.classList.add("show");
+ launchConfetti();
+ playWinnerMusic();
+}
+
+function closeCelebration(){
+ $("winnerCelebration").classList.remove("show");
+ $("confettiLayer").innerHTML="";
+ stopAllMusic();
+
+ showResults(false);
+}
+
+/* NATIJALAR */
+
+function showResults(showCelebration=true){
+ stopQuestionAudio();
+ hideTimer();
+
+ $("resultName1").textContent=teams[0].name;
+ $("resultName2").textContent=teams[1].name;
+ $("resultScore1").textContent=teams[0].score;
+ $("resultScore2").textContent=teams[1].score;
+
+ if(teams[0].score===teams[1].score){
+  $("winnerTitle").textContent="DURRANG!";
+  $("winnerDesc").textContent="Ikki jamoa ham bir xil natija qayd etdi.";
+ }else{
+  const w=teams[teams[0].score>teams[1].score?0:1];
+  $("winnerTitle").textContent=w.name+" G‘OLIB!";
+  $("winnerDesc").textContent="Tabriklaymiz! Ajoyib bilim va jamoaviy harakat.";
+ }
+
+ go("results");
+
+ if(showCelebration){
+  showWinnerCelebration();
+ }
+}
+
+/* QAYTA BOSHLASH */
+
+function resetAll(){
+ stopQuestionAudio();
+ hideTimer();
+ stopAllMusic();
+
+ $("winnerCelebration").classList.remove("show");
+ $("confettiLayer").innerHTML="";
+
+ teams=[
+  {name:$("name1").value.trim()||"ZUKKOLAR",score:0},
+  {name:$("name2").value.trim()||"BILIMDONLAR",score:0}
+ ];
+
+ $("name1").value=teams[0].name;
+ $("name2").value=teams[1].name;
+
+ active=0;
+ index=0;
+ chestDone=0;
+ chestCurrent=-1;
+ chestUsed=new Set();
+ chestJudged=false;
+ answered=false;
+
+ updateScores();
+ go("teams");
+}
+
+
+
+/* DASTLABKI HOLAT */
+
+updateScores();
+updateTimerSettingsInfo();
+</script>
+</body>
+</html>
