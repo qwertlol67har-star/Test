@@ -106,10 +106,58 @@ button:focus{outline:3px solid var(--gold);outline-offset:3px}
 .reduce #particles{display:none}
 @media(max-width:800px){.ggrid{grid-template-columns:1fr 1fr}.tgrid{grid-template-columns:1fr}.tf{grid-template-columns:1fr 1fr}.hero h1{font-size:4.5rem}.cgrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.ggrid,.ans,.jb{grid-template-columns:1fr}}
+
+/* ===== PREMIUM QO'SHIMCHA: shriftlar, 3D, glass ===== */
+@font-face{font-family:"Manrope";font-weight:400 800;font-display:swap;src:local("Manrope"),url("fonts/Manrope.woff2") format("woff2"),url("fonts/Manrope.ttf") format("truetype")}
+@font-face{font-family:"Playfair Display";font-weight:600 800;font-display:swap;src:local("Playfair Display"),url("fonts/PlayfairDisplay.woff2") format("woff2"),url("fonts/PlayfairDisplay.ttf") format("truetype")}
+body{font-family:"Manrope","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.01em}
+h1,h2,h3,.brand,.hero h1,.qbox h2,.ctask h3,.wc h2,.res h1,.cover{font-family:"Playfair Display",Georgia,"Times New Roman",serif}
+.hero h1{color:#f6dca9;background:-webkit-linear-gradient(90deg,#fff1c9,#e9bd70 45%,#fff1c9 55%,#c98f3a);background:linear-gradient(90deg,#fff1c9,#e9bd70 45%,#fff1c9 55%,#c98f3a);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shim 6s linear infinite;text-shadow:none;filter:drop-shadow(0 .6rem 1.2rem rgba(0,0,0,.6))}
+@keyframes shim{to{background-position:-200% 0}}
+.card,.gc,.sb{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 1rem 2.5rem rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.18)}
+.gc{position:relative;overflow:hidden}
+.gc:before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.12),transparent);-webkit-transform:skewX(-20deg);transform:skewX(-20deg);transition:left .6s}
+.gc:hover:before{left:130%}
+.primary{position:relative;overflow:hidden}
+.primary:after{content:"";position:absolute;top:0;left:-70%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);-webkit-transform:skewX(-20deg);transform:skewX(-20deg);animation:swp 3.5s ease-in-out infinite}
+@keyframes swp{0%,60%{left:-70%}100%{left:140%}}
+#scene3d{position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;pointer-events:none;overflow:hidden;-webkit-perspective:1100px;perspective:1100px}
+.o3{position:absolute;-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
+.cube3{width:4rem;height:4rem}
+.cube3 i{position:absolute;left:0;top:0;width:100%;height:100%;border:1px solid rgba(117,186,255,.65);background:rgba(57,132,213,.13);box-shadow:inset 0 0 1.2rem rgba(85,170,255,.3)}
+.cube3 i:nth-child(1){transform:translateZ(2rem)}.cube3 i:nth-child(2){transform:rotateY(180deg) translateZ(2rem)}.cube3 i:nth-child(3){transform:rotateY(90deg) translateZ(2rem)}.cube3 i:nth-child(4){transform:rotateY(-90deg) translateZ(2rem)}.cube3 i:nth-child(5){transform:rotateX(90deg) translateZ(2rem)}.cube3 i:nth-child(6){transform:rotateX(-90deg) translateZ(2rem)}
+.sp{animation:spin 16s linear infinite}@keyframes spin{from{transform:rotateX(20deg) rotateY(0)}to{transform:rotateX(380deg) rotateY(360deg)}}
+.ring3{border:.3rem solid rgba(239,199,126,.55);border-radius:50%;box-shadow:0 0 1.5rem rgba(239,199,126,.4),inset 0 0 1rem rgba(239,199,126,.3);animation:rg 11s linear infinite}
+@keyframes rg{from{transform:rotateX(70deg) rotateZ(0)}to{transform:rotateX(70deg) rotateZ(360deg)}}
+.cry3{width:3.2rem;height:4.4rem;background:linear-gradient(135deg,rgba(117,232,240,.6),rgba(57,116,197,.3));-webkit-clip-path:polygon(50% 0,100% 38%,75% 100%,25% 100%,0 38%);clip-path:polygon(50% 0,100% 38%,75% 100%,25% 100%,0 38%);animation:cry 7s ease-in-out infinite}
+@keyframes cry{0%,100%{transform:translateY(0) rotateY(0)}50%{transform:translateY(-1.6rem) rotateY(180deg)}}
+.orb3{border-radius:50%;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.55),rgba(108,186,255,.5) 25%,#24548c 75%);box-shadow:0 0 2.5rem rgba(92,157,255,.4),inset -.6rem -.6rem 1.2rem #07152b;animation:orb 8s ease-in-out infinite}
+@keyframes orb{50%{transform:translate(1rem,-1.5rem)}}
+.pyr3{width:0;height:0;border-left:2.2rem solid transparent;border-right:2.2rem solid transparent;border-bottom:3.8rem solid rgba(239,199,126,.28);filter:drop-shadow(0 0 .8rem rgba(239,199,126,.6));animation:cry 9s ease-in-out infinite}
+.pg{position:absolute;left:0;top:.3rem;bottom:.3rem;width:100%;background:linear-gradient(90deg,#e8d8b0,#fff3d2);border-radius:0 .5rem .5rem 0;-webkit-transform-origin:left center;transform-origin:left center;animation:flp 5s ease-in-out infinite}
+.pg:nth-child(2){animation-delay:.15s}.pg:nth-child(3){animation-delay:.3s}.pg:nth-child(4){animation-delay:.45s}
+@keyframes flp{0%,25%{transform:rotateY(0)}50%,80%{transform:rotateY(-155deg)}100%{transform:rotateY(0)}}
+.cover{animation:co 5s ease-in-out infinite!important}
+.chest .ray{box-shadow:0 -1rem 2rem rgba(255,220,120,.7)}
+.chest.open{box-shadow:0 0 2rem rgba(255,210,110,.45)}
+@media(max-width:800px){#scene3d .hid{display:none}}
+.reduce #scene3d{display:none}
 </style>
 </head>
 <body>
 <div id="particles"></div>
+<div id="scene3d">
+<div class="o3 cube3 sp" style="left:5%;top:16%"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="o3 cube3 sp hid" style="right:6%;bottom:18%;width:3rem;height:3rem;animation-duration:22s"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="o3 ring3" style="left:10%;bottom:12%;width:7rem;height:7rem"></div>
+<div class="o3 ring3 hid" style="right:10%;top:12%;width:5rem;height:5rem;animation-duration:15s"></div>
+<div class="o3 cry3" style="right:8%;top:34%"></div>
+<div class="o3 cry3 hid" style="left:7%;top:52%;animation-delay:-3s"></div>
+<div class="o3 orb3" style="left:18%;top:70%;width:4.5rem;height:4.5rem"></div>
+<div class="o3 orb3 hid" style="right:20%;top:68%;width:3rem;height:3rem;animation-delay:-4s"></div>
+<div class="o3 pyr3 hid" style="left:42%;top:6%"></div>
+</div>
+
 
 <div id="cel"><div id="conf"></div><div class="wc">
 <div class="tro">🏆</div><div class="eyebrow">OTA • ADABIY BELLASHUV</div>
@@ -119,7 +167,7 @@ button:focus{outline:3px solid var(--gold);outline-offset:3px}
 
 <section class="screen active" id="home"><div class="wrap hero">
 <div class="eyebrow">Adabiyot • Interaktiv bellashuv</div>
-<div class="stage"><div class="crystal" style="left:18%;top:30%"></div><div class="book"><div class="pages"></div><div class="cover">OTA</div></div><div class="crystal" style="right:18%;top:20%;animation-duration:9s"></div></div>
+<div class="stage"><div class="crystal" style="left:18%;top:30%"></div><div class="book"><div class="pages"></div><div class="pg"></div><div class="pg"></div><div class="pg"></div><div class="cover">OTA</div></div><div class="crystal" style="right:18%;top:20%;animation-duration:9s"></div></div>
 <h1>OTA</h1><p class="sub">Mehr • Oila • Birlik • Hayot saboqlari</p>
 <button class="primary" id="goTeams">BELLASHUVNI BOSHLASH →</button></div></section>
 
